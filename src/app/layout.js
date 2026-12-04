@@ -34,6 +34,10 @@ const linksArray = [
   {
     title:"Todo App",
     path:"/todo",
+  },
+  {
+    title:"Products",
+    path:"/Products",
   }
 ];
 
