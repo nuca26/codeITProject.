@@ -4,7 +4,7 @@ export const instant = false
 import Image from "next/image";
 
 const ProductPage = async ({params}) => {
-  const id=await params;
+  const {id}=await params;
  
     const response = await fetch(`https://fakestoreapi.com/products/${id}`);
   const { title, description, price, image } = await response.json();

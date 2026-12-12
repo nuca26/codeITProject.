@@ -13,7 +13,7 @@ const ProductPage = async ({ params, searchParams }) => {
   // http://localhost:3000/api/products?category=${category}
 
 // სერვერის მხარეს fetching:
-const products = await fetch("https://fakestoreapi.com/products");
+const products = await fetch("http://localhost:3000/api/products");
 const parsedData = await products.json();
 
 // console.log(parsedData[0]);
