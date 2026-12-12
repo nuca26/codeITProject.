@@ -1,9 +1,10 @@
 import readData from "./readData";
 import writeData from "./writeData";
 
-const createProduct = async ({title, description, price, image, category}) => {
-  if ((!title, !description, !price, !image, !category))
-    throw new Error("title, description, price, image and category are mandatory!");
+const createProduct = async ({title, description, productPrice, image, category}) => {
+  if ((!title, !description, !image, !category))
+    throw new Error("title, description, image and category are mandatory!");
+  const price = productPrice ? productPrice : 0; 
 
   try {
     const data = await readData();
