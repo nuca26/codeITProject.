@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -36,8 +37,8 @@ const linksArray = [
     path:"/todo",
   },
   {
-    title:"Products",
-    path:"/Products",
+    title:"products",
+    path:"/products",
   },
    {
     title: "CRUD",

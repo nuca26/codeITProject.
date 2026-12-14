@@ -1,15 +1,15 @@
 "use client";
-import React, { useState } from "react";
+import react,{ useState } from "react";
 import styles from "./ProductCard.module.css"
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-const ProductCard = ({title,imageUrl,price}) => {
+const ProductCard = ({id,title,imageUrl,price}) => { 
     const router=useRouter();
     const [loadError, setLoadError] = useState(false);
 
   return (
-    <div className={styles.ProductCard} onClick={()=>{router.push("/products/3")}}>
+    <div className={styles.ProductCard} onClick={()=>{router.push(`/products/${id}`) }}>
     <Image  
     src={loadError ? "/image-placeholder.png" : imageUrl}
     alt="Product Image"

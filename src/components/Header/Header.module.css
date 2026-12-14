@@ -20,3 +20,12 @@
 .logo {
   font-size: 25px;
 }
+
+.navList {
+   flex-wrap: wrap; 
+  }
+
+@media (max-width: 640px) {
+  .headerCont { flex-direction: column; gap: 10px; }
+  .navList { justify-content: center; gap: 12px; }
+}
