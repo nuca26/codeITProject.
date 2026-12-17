@@ -1,0 +1,64 @@
+
+.container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: white;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 35px 30px;
+  background-color: white;
+  border: 1px solid  white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+
+.name {
+  font-size: 25px;
+  color: rgb(56, 56, 56);
+  margin-bottom: 8px;
+}
+
+.profession {
+  color: rgb(108, 107, 107);
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.info {
+  text-align: left;
+  border-top: 1px solid white;
+  padding-top: 15px;
+}
+
+.info p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid white;
+  color: rgb(77, 75, 75);
+  font-size: 14px;
+}
+
+.info span {
+  color: rgb(146, 145, 145);
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 20px;
+  }
+
+  .name {
+    font-size: 21px;
+  }
+}
