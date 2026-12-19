@@ -7,8 +7,9 @@ const editProduct = async (id, { title, description, category, price, image }) =
   const validCategory = category.trim() ? true : false;
   const validProductPrice = price > 0 ? true : false;
   const validImage = image.trim() ? true : false;
+
   const data = await readData();
-  
+
   const modifiedArray = data.map((product) => {
     if (product.id === id) {
       const modifiedObject = { ...product };

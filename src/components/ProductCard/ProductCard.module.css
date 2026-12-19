@@ -1,15 +1,15 @@
-.ProductCard{
-    max-width: 250px;
-    max-height: 350px;
-    overflow: hidden;
+.productCard {
+  max-width: 250px;
+  max-height: 355px;
+  overflow: hidden;
+  cursor: pointer;
 }
-.infoCont{
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
+
+.infoCont {
+  display: flex;
+  justify-content: space-between;
 }
-.productImage{
-    width: 100%;
-    height: 250px;
-    object-fit: contain;
+
+.productImage {
+  object-fit: contain;
 }

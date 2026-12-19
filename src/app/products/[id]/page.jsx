@@ -1,16 +1,18 @@
-import React from 'react'
+import { React } from "react";
 import styles from "./page.module.css";
-export const instant = false
+export const instant = false;
 import Image from "next/image";
 
-const ProductPage = async ({params}) => {
-  const {id}=await params;
- 
-  const response = await fetch(`https://code-it-project.vercel.app/api/products/${id}`);
+const ProductPage = async ({ params }) => {
+  const { id } = await params;
+
+  const response = await fetch(`${process.env.API_BASE_URL}/api/products/${id}`);
   const { title, description, price, image } = await response.json();
   const isImgOk = await fetch(image);
-  return( <main className={styles.mainCont}>
-     <div className={styles.productCont}>
+
+  return (
+    <main className={styles.mainCont}>
+      <div className={styles.productCont}>
         <div className={styles.imgCont}>
           <Image
             src={isImgOk.ok ? image : "/image-placeholder.png"}
@@ -27,7 +29,8 @@ const ProductPage = async ({params}) => {
           <span>{price + "₾"}</span>
         </div>
       </div>
-  </main>
+    </main>
   );
 };
+
 export default ProductPage;

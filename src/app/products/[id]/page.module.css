@@ -23,7 +23,6 @@
 
 .productImage {
   width: 100%;
-  height: 88vh;
   height: auto;
   max-height: 500px;
   object-fit: contain;

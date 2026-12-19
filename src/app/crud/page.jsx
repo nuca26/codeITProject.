@@ -11,16 +11,18 @@ const Crud = () => {
   const [id, setId] = useState("");
 
   const createProduct = async () => {
-     const response = await fetch("https://code-it-project.vercel.app/api/products", {
+    const response = await fetch(`${process.env.API_BASE_URL}/api/products`, {
       method: "POST",
       body: JSON.stringify({ title, description, category, price, image, id }),
+      headers: {"Content-Type":"application/json"}
     });
-     const finalResponseFromApi = await response.json();
+
+    const finalResponseFromApi = await response.json();
     console.log(finalResponseFromApi);
   };
 
   const updateProduct = async () => {
-     const response = await fetch("https://code-it-project.vercel.app/api/products", {
+    const response = await fetch(`${process.env.API_BASE_URL}/api/products`, {
       method: "PUT",
       body: JSON.stringify({ id, title, description, category, price, image }),
     });
@@ -30,14 +32,13 @@ const Crud = () => {
   };
 
   const deleteProduct = async () => {
-   const response = await fetch(`https://code-it-project.vercel.app/api/products?id=${id}`, {
+    const response = await fetch(`${process.env.API_BASE_URL}/api/products?id=${id}`, {
       method: "DELETE"
     });
 
     const finalResponseFromApi = await response.json();
     console.log(finalResponseFromApi);
   };
-
 
   const submitProduct = async () => {
     await createProduct();
@@ -97,7 +98,7 @@ const Crud = () => {
       <button className={styles.btn} onClick={submitProduct}>
         Submit new Product
       </button>
-       <button className={styles.btn} onClick={updateProduct}>
+      <button className={styles.btn} onClick={updateProduct}>
         Update Specific Product
       </button>
       <button className={styles.btn} onClick={deleteProduct}>

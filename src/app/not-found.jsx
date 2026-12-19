@@ -1,12 +1,13 @@
-import React from 'react';
-import Link from 'next/link';
+import React from "react";
+import Link from "next/link";
 
- const NotFound  = () => {
+const NotFound = () => {
   return (
     <div className="notFoundCont">
-        <h1>Page Not Found</h1>
-        <Link href={"/"}>Home</Link>
+      <h1>Page Not Found</h1>
+      <Link href={"/"}>Home</Link>
     </div>
-  )
-}
-export default NotFound; 
+  );
+};
+
+export default NotFound;

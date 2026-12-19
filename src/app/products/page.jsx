@@ -11,42 +11,44 @@ const ProductPage = async ({ params, searchParams }) => {
   // ჩვენი api:
   // http://localhost:3000/api/products?category=${category}
 
-// სერვერის მხარეს fetching:
-const products = await fetch(`https://code-it-project.vercel.app/api/products?category=${category}`); 
-const parsedData = await products.json();
+  // სერვერის მხარეს fetching:
+  const products = await fetch(`${process.env.API_BASE_URL}/api/products?category=${category}`);
+  const parsedData = await products.json();
+  
+  if(!products.ok) throw new Error(parsedData.message);
+  // console.log(parsedData[0]);
 
-// console.log(parsedData[0]);
+  //client-ის მხარის fetching:
+  // const [products, setProducts] = useState(null);
 
-//client-ის მხარის fetching:
-// const [products, setProducts] = useState(null);
+  // const getData = async () => {
+  //   const data = await fetch("https://fakestoreapi.com/products");
+  //   const parsedData = await data.json();
+  //   setProducts(parsedData);
+  // };
 
-// const getData = async () => {
-//   const data = await fetch("https://fakestoreapi.com/products");
-//   const parsedData = await data.json();
-//   setProducts(parsedData);
-// };
+  // useEffect(() => {
+  //   getData();
+  // }, []);
 
-// useEffect(() => {
-//   getData();
-// }, []);
-
-return (
-<main className={styles.mainCont}>
-<h1>Product List:</h1>
-<div className={styles.productListCont}>
-{parsedData?.map((product, index, array) => {
-return (
-<ProductCard
-key={product.id}
-title={product.title}
-id={product.id}
-imageUrl={product.image}
-price={product.price}
-/>
-);
-})}
-</div>
-</main>
-);
+  return (
+    <main className={styles.mainCont}>
+      <h1>Product List:</h1>
+      <div className={styles.productListCont}>
+        {parsedData?.map((product, index, array) => {
+          return (
+            <ProductCard
+              key={product.id}
+              title={product.title}
+              id={product.id}
+              imageUrl={product.image}
+              price={product.price}
+            />
+          );
+        })}
+      </div>
+    </main>
+  );
 };
+
 export default ProductPage;

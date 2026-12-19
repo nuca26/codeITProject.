@@ -1,55 +1,25 @@
-import React, { Suspense } from "react";
 import styles from "./page.module.css";
-import ProductCard from "@/components/ProductCard/ProductCard";
+import Header from "@/components/Header/Header";
 
+export default function Home() {
+  const name = null;
+  const isLoaded = false;
 
-export const instant = false;
-const ProductPage = async ({ params, searchParams }) => {
-  // "use cache";
-  // query parameter:
-  // ?category=ელექტრო
-  const { category } = await searchParams;
-  const { id } = await params;
-  // ჩვენი api:
-  // http://localhost:3000/api/products?category=${category}
+  const headerVisible = true;
 
-// სერვერის მხარეს fetching:
-const products = await fetch("https://fakestoreapi.com/products");
-const parsedData = await products.json();
-
-
-// console.log(parsedData[0]);
-
-//client-ის მხარის fetching:
-// const [products, setProducts] = useState(null);
-
-// const getData = async () => {
-//   const data = await fetch("https://fakestoreapi.com/products");
-//   const parsedData = await data.json();
-//   setProducts(parsedData);
-// };
-
-// useEffect(() => {
-//   getData();
-// }, []);
-
-return (
-<main className={styles.mainCont}>
-<h1>Product List:</h1>
-<div className={styles.productListCont}>
-{parsedData?.map((product, index, array) => {
-return (
-<ProductCard
-key={product.id}
-title={product.title}
-id={product.id}
-imageUrl={product.image}
-price={product.price}
-/>
-);
-})}
-</div>
-</main>
-);
-};
-export default ProductPage;
+  return (
+    <>
+      {/* <Header>ჰედერს შვილობილად გადაეცა ეს ტექსტი!</Header> */}
+      <main className={styles.main}>
+        <h1 className={styles.title}>გამარჯობა, {name || "Unknown"}</h1>
+        {/* <h2>{isLoaded && "მთავარი გვერდი ჩაიტვირთა!"}</h2> */}
+        <h2>
+          {isLoaded === true
+            ? "მთავარი გვერდი ჩაიტვირთა"
+            : "გვერდი იტვირთება..."}
+        </h2>
+        {3 + 7}
+      </main>
+    </>
+  );
+}

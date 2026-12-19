@@ -3,7 +3,6 @@ import "./globals.css";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -33,14 +32,14 @@ const linksArray = [
     path: "/test-page",
   },
   {
-    title:"Todo App",
-    path:"/todo",
+    title: "Todo App",
+    path: "/todo",
   },
   {
-    title:"products",
-    path:"/products",
+    title: "products",
+    path: "/products",
   },
-   {
+  {
     title: "CRUD",
     path: "/crud",
   },
@@ -52,7 +51,7 @@ export default function RootLayout({ children }) {
       <body>
         <Header navigationData={linksArray} />
         {children}
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );

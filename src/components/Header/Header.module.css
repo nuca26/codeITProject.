@@ -1,13 +1,19 @@
 .headerCont {
+  position: fixed;
   padding: 15px 20px;
+  top: 0px;
+  left: 0px;
+  height: 80px;
   max-width: var(--global-max-width);
-  /* background-color: aquamarine; */
   display: flex;
   justify-content: space-between;
-  width: 90%;
+  width: 100%;
   align-items: center;
+  z-index: 1000;
+  box-sizing: border-box;
+  background-color: bisque;
+  max-width: 100%;
 }
-
 .navList {
   display: flex;
   gap: 20px;

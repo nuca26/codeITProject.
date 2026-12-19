@@ -4,9 +4,7 @@ import writeData from "./writeData";
 const createProduct = async ({title, description, price, image, category}) => {
   if ((!title, !description, !image, !category))
     throw new Error("title, description, image and category are mandatory!");
-  
-   const ifPrice = price ? price : 0; 
-
+  const ifPrice = price ? price : 0; 
   try {
     const data = await readData();
     const nextSafeId = data.length + 1;
